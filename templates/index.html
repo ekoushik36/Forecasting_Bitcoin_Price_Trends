@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-center mb-4">Forecasting Future Bitcoin Price Trends</h1>
+
+<form method="post" action="/" class="mt-4">
+    <div class="mb-3">
+        <label for="stock" class="form-label">Stock Ticker</label>
+        <input 
+            type="text" 
+            class="form-control" 
+            id="stock" 
+            name="stock" 
+            placeholder="e.g., BTC-USD" 
+            required
+        >
+    </div>
+
+    <div class="mb-3">
+        <label for="no_of_days" class="form-label">Number of Days to Predict</label>
+        <input 
+            type="number" 
+            class="form-control" 
+            id="no_of_days" 
+            name="no_of_days" 
+            min="1" 
+            max="100" 
+            value="10" 
+            required
+        >
+    </div>
+
+    <div class="mb-3">
+        <label for="volatility" class="form-label">Market Volatility</label>
+        <select class="form-select" id="volatility" name="volatility" required>
+            <option value="low">Low (Calm Market)</option>
+            <option value="medium" selected>Medium (Normal Market)</option>
+            <option value="high">High (Volatile Market)</option>
+        </select>
+    </div>
+
+    <div class="text-center">
+        <button type="submit" class="btn btn-primary px-4 py-2">
+            Predict
+        </button>
+    </div>
+</form>
+{% endblock %}
